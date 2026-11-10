@@ -17,9 +17,11 @@
 Приложение собрано на no-code платформе [Bubble](https://bubble.io):
 
 - структура приложения (header + body + footer, формы, список задач) сгенерирована встроенным AI-ассистентом Bubble по промпту;
-- UI доработан вручную: создана Global variable `primary-color`, обновлены стили, добавлены drag & drop компоненты;
-- данные: тип `Task` — поля `Name` (text), `Priority` (number), `Done` (yes/no), `Deadline` (date);
+- UI доработан вручную: заменён заголовок hero-блока, создана Global variable `primary-color` и стиль `Button Primary`, фон кнопки привязан к переменной;
+- данные: тип `Task` — поля `Название` (text), `Описание` (text), `Priority` (number), `Done` (yes/no), `Срок выполнения` (date), `Приоритет` (option set), `Статус` (option set), `Владелец` (User);
 - логика: CRUD через Workflows — создание, чтение, изменение и удаление задачи, каждая операция отдельным workflow.
+
+**Dev-версия:** <https://dailydo-68815.bubbleapps.io/version-test>
 
 Материалы: [отчёт](lab3/docs/report.md) · [скриншоты](lab3/screenshots/)
 
