@@ -8,7 +8,32 @@
 
 | № | Тема | Папка |
 |---|------|-------|
+| 1 | Моделирование процессов (Git, BPMN, UML, Mermaid) | [`lab1/`](lab1/) |
 | 3 | Bubble — no-code разработка web-приложения | [`lab3/`](lab3/) |
+
+## Лабораторная работа №1. Моделирование процессов
+
+**Тема процесса:** регистрация пациента в клинике.
+
+Созданы описание процесса, BPMN-диаграмма, UML Activity Diagram, Sequence Diagram и Flowchart. Текстовые форматы (`.bpmn`, `.drawio`, Mermaid) хранятся рядом с экспортированными PNG, чтобы было видно разницу между текстовыми и бинарными файлами в `git diff`.
+
+Материалы: [описание](lab1/docs/process_description.md) · [sequence](lab1/docs/sequence.md) · [flowchart](lab1/docs/flowchart.md) · [диаграммы](lab1/diagrams/) · [отчёт](lab1/report.md).
+
+### Структура lab1
+
+```text
+lab1/
+├── docs/
+│   ├── process_description.md
+│   ├── sequence.md
+│   └── flowchart.md
+├── diagrams/
+│   ├── process.bpmn
+│   ├── process-bpmn.png
+│   ├── activity.drawio
+│   └── activity-uml.png
+└── report.md
+```
 
 ## Лабораторная работа №3. Bubble
 
