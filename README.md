@@ -40,7 +40,7 @@ lab1/
 
 **Тема:** low-code потоки, REST API, MQTT, dashboard, Telegram-бот, файлы и контекст.
 
-Node-RED установлен через npm (ачивка 8). Собраны 12 отдельных потоков: inject → debug, function, switch, change, template, http request, MQTT с публичным брокером HiveMQ, три GET-эндпоинта, dashboard с gauge и графиком, Telegram-бот, чтение/запись файла и работа с `flow`/`global` context.
+Node-RED установлен через npm. Собраны 12 отдельных потоков: inject → debug, function, switch, change, template, http request, MQTT с публичным брокером HiveMQ, три GET-эндпоинта, dashboard с gauge и графиком, Telegram-бот, чтение/запись файла и работа с `flow`/`global` context.
 
 **Версии:** Node.js v24.23.0, Node-RED v5.0.10, node-red-dashboard 3.6.6, node-red-contrib-telegrambot 19.0.5.
 
