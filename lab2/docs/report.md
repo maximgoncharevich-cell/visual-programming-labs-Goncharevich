@@ -335,7 +335,12 @@ node-red --userDir "$env:TEMP\opencode\nodered-lab2" -p 1880
 ## 8. История коммитов
 
 ```text
-(будет дополнено после коммитов lab2)
+6f9bebf lab2: add report, achievements and README section
+5fb9170 lab2: document GET endpoints, parameters and error cases
+830b3c2 lab2: add screenshots for all flows, dashboard and API errors
+4897a6c lab2: add dashboard, Telegram, file and context flows
+7125fcb lab2: add template, HTTP request, MQTT and GET endpoints flows
+eb14059 lab2: add basic Node-RED flows (inject, function, switch, change)
 ```
 
 ## 9. Выводы
