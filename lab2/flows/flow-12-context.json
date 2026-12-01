@@ -1,0 +1,75 @@
+[
+  {
+    "id": "tab12",
+    "type": "tab",
+    "label": "12 Context",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "i12",
+    "type": "inject",
+    "z": "tab12",
+    "name": "Раз в секунду",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "1",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 0.5,
+    "topic": "",
+    "payload": "",
+    "payloadType": "str",
+    "x": 150,
+    "y": 130,
+    "wires": [
+      [
+        "f12"
+      ]
+    ]
+  },
+  {
+    "id": "f12",
+    "type": "function",
+    "z": "tab12",
+    "name": "flow + global context",
+    "func": "let flowCounter = flow.get(\"counter\") || 0;\nlet globalCounter = global.get(\"lab2Counter\") || 0;\nflowCounter += 1;\nglobalCounter += 1;\nflow.set(\"counter\", flowCounter);\nglobal.set(\"lab2Counter\", globalCounter);\nmsg.payload = {\n    flowCounter: flowCounter,\n    globalCounter: globalCounter,\n    note: \"Счётчики живут между сообщениями\"\n};\nmsg.topic = \"lab2/Гончаревич/context\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 390,
+    "y": 130,
+    "wires": [
+      [
+        "d12"
+      ]
+    ]
+  },
+  {
+    "id": "d12",
+    "type": "debug",
+    "z": "tab12",
+    "name": "complete msg object",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 700,
+    "y": 130,
+    "wires": []
+  }
+]

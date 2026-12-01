@@ -1,0 +1,181 @@
+[
+  {
+    "id": "tab10",
+    "type": "tab",
+    "label": "10 Telegram bot",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "tg-start",
+    "type": "telegram command",
+    "z": "tab10",
+    "name": "/start",
+    "command": "/start",
+    "description": "Запуск бота",
+    "registercommand": false,
+    "language": "",
+    "scope": "default",
+    "bot": "tg-bot",
+    "strict": false,
+    "hasresponse": true,
+    "useregex": false,
+    "removeregexcommand": false,
+    "outputs": 2,
+    "x": 160,
+    "y": 100,
+    "wires": [
+      [
+        "tg-f-start"
+      ],
+      []
+    ]
+  },
+  {
+    "id": "tg-f-start",
+    "type": "function",
+    "z": "tab10",
+    "name": "Ответ /start",
+    "func": "msg.payload = {\n    chatId: msg.payload.chatId,\n    type: \"message\",\n    content: \"Привет! Я бот tvl_lab2_Goncharevich_bot. Команды: /start, /help. Напиши что угодно — отвечу эхом.\"\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 400,
+    "y": 100,
+    "wires": [
+      [
+        "tg-send"
+      ]
+    ]
+  },
+  {
+    "id": "tg-help",
+    "type": "telegram command",
+    "z": "tab10",
+    "name": "/help",
+    "command": "/help",
+    "description": "Помощь",
+    "registercommand": false,
+    "language": "",
+    "scope": "default",
+    "bot": "tg-bot",
+    "strict": false,
+    "hasresponse": true,
+    "useregex": false,
+    "removeregexcommand": false,
+    "outputs": 2,
+    "x": 160,
+    "y": 220,
+    "wires": [
+      [
+        "tg-f-help"
+      ],
+      []
+    ]
+  },
+  {
+    "id": "tg-f-help",
+    "type": "function",
+    "z": "tab10",
+    "name": "Ответ /help",
+    "func": "msg.payload = {\n    chatId: msg.payload.chatId,\n    type: \"message\",\n    content: \"Лабораторная 2, Node-RED.\\n/start — приветствие\\n/help — эта справка\\nЛюбой текст — эхо-ответ.\"\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 400,
+    "y": 220,
+    "wires": [
+      [
+        "tg-send"
+      ]
+    ]
+  },
+  {
+    "id": "tg-recv",
+    "type": "telegram receiver",
+    "z": "tab10",
+    "name": "Приём сообщений",
+    "bot": "tg-bot",
+    "saveDataDir": "",
+    "filterCommands": false,
+    "hasinput": false,
+    "handleallupdates": false,
+    "handleprocessupdates": false,
+    "x": 180,
+    "y": 360,
+    "wires": [
+      [
+        "tg-f-echo"
+      ],
+      []
+    ]
+  },
+  {
+    "id": "tg-f-echo",
+    "type": "function",
+    "z": "tab10",
+    "name": "Эхо",
+    "func": "const text = (msg.payload && msg.payload.content) ? msg.payload.content : \"\";\nmsg.payload = {\n    chatId: msg.payload.chatId,\n    type: \"message\",\n    content: \"Эхо: \" + text\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 420,
+    "y": 360,
+    "wires": [
+      [
+        "tg-send"
+      ]
+    ]
+  },
+  {
+    "id": "tg-send",
+    "type": "telegram sender",
+    "z": "tab10",
+    "name": "Отправка",
+    "bot": "tg-bot",
+    "haserroroutput": false,
+    "outputs": 1,
+    "x": 650,
+    "y": 240,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "tg-bot",
+    "type": "telegram bot",
+    "botname": "tvl_lab2_goncharevich_bot",
+    "usernames": "",
+    "chatids": "",
+    "baseapiurl": "",
+    "testenvironment": false,
+    "updatemode": "polling",
+    "addressfamily": "",
+    "pollinterval": "300",
+    "usesocks": false,
+    "sockshost": "",
+    "socksprotocol": "socks5",
+    "socksport": "6667",
+    "socksusername": "anonymous",
+    "sockspassword": "",
+    "bothost": "",
+    "botpath": "",
+    "localbothost": "0.0.0.0",
+    "localbotport": "8443",
+    "publicbotport": "8443",
+    "privatekey": "",
+    "certificate": "",
+    "useselfsignedcertificate": false,
+    "sslterminated": false,
+    "verboselogging": false
+  }
+]

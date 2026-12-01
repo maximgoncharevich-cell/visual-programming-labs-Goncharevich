@@ -1,0 +1,180 @@
+[
+  {
+    "id": "tab09",
+    "type": "tab",
+    "label": "09 Dashboard",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "i09",
+    "type": "inject",
+    "z": "tab09",
+    "name": "Датчик каждые 2 сек",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "2",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 0.5,
+    "topic": "",
+    "payload": "",
+    "payloadType": "str",
+    "x": 150,
+    "y": 140,
+    "wires": [
+      [
+        "f09"
+      ]
+    ]
+  },
+  {
+    "id": "f09",
+    "type": "function",
+    "z": "tab09",
+    "name": "Имитация датчика",
+    "func": "const t = (20 + Math.random() * 8).toFixed(1);\nmsg.payload = Number(t);\nmsg.topic = \"temperature\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 390,
+    "y": 140,
+    "wires": [
+      [
+        "g09",
+        "ch09"
+      ]
+    ]
+  },
+  {
+    "id": "g09",
+    "type": "ui_gauge",
+    "z": "tab09",
+    "name": "Температура",
+    "group": "ui-group-sensor",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "gtype": "gage",
+    "title": "Температура",
+    "label": "°C",
+    "format": "{{value}}",
+    "min": 0,
+    "max": 40,
+    "colors": [
+      "#00B500",
+      "#E6E600",
+      "#CA3838"
+    ],
+    "seg1": "",
+    "seg2": "",
+    "diff": false,
+    "className": "",
+    "x": 670,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "ch09",
+    "type": "ui_chart",
+    "z": "tab09",
+    "name": "История температуры",
+    "group": "ui-group-sensor",
+    "order": 2,
+    "width": 0,
+    "height": 0,
+    "label": "Температура, °C",
+    "chartType": "line",
+    "legend": "false",
+    "xformat": "HH:mm:ss",
+    "interpolate": "linear",
+    "nodata": "нет данных",
+    "dot": false,
+    "ymin": "0",
+    "ymax": "40",
+    "removeOlder": 1,
+    "removeOlderPoints": "",
+    "removeOlderUnit": "3600",
+    "cutout": 0,
+    "useOneColor": false,
+    "useUTC": false,
+    "colors": [
+      "#1F77B4",
+      "#AEC7E8",
+      "#FF7F0E",
+      "#2CA02C",
+      "#98DF8A",
+      "#D62728"
+    ],
+    "outputs": 1,
+    "useDifferentColor": false,
+    "className": "",
+    "x": 670,
+    "y": 200,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "ui-base",
+    "type": "ui_base",
+    "name": "Lab2 Dashboard",
+    "theme": {
+      "name": "theme-light"
+    },
+    "site": {
+      "name": "Лабораторная 2 — Node-RED",
+      "hideToolbar": "",
+      "hideTabbar": "",
+      "allowSwipe": "true",
+      "lockMenu": "false",
+      "dateFormat": "DD/MM/YYYY",
+      "sizes": {
+        "sx": 48,
+        "sy": 48,
+        "gx": 6,
+        "gy": 6,
+        "cx": 6,
+        "cy": 6,
+        "px": 0,
+        "py": 0
+      },
+      "menu": {
+        "menu": "",
+        "home": "",
+        "all": "",
+        "close": ""
+      }
+    }
+  },
+  {
+    "id": "ui-tab-lab2",
+    "type": "ui_tab",
+    "name": "Лабораторная 2",
+    "icon": "dashboard",
+    "order": 1,
+    "disabled": false,
+    "hidden": false
+  },
+  {
+    "id": "ui-group-sensor",
+    "type": "ui_group",
+    "name": "Датчик температуры",
+    "tab": "ui-tab-lab2",
+    "order": 1,
+    "disp": true,
+    "width": "6",
+    "collapse": false,
+    "className": ""
+  }
+]
