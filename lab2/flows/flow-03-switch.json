@@ -1,0 +1,123 @@
+[
+  {
+    "id": "tab03",
+    "type": "tab",
+    "label": "03 Switch",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "i03",
+    "type": "inject",
+    "z": "tab03",
+    "name": "Число 42",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 0.5,
+    "topic": "lab2/Гончаревич/switch",
+    "payload": "42",
+    "payloadType": "num",
+    "x": 140,
+    "y": 140,
+    "wires": [
+      [
+        "f03"
+      ]
+    ]
+  },
+  {
+    "id": "f03",
+    "type": "function",
+    "z": "tab03",
+    "name": "Категория значения",
+    "func": "const value = Number(msg.payload) || 0;\nlet category = value >= 50 ? \"high\" : \"low\";\nif (value % 2 === 0) {\n    category += \"-even\";\n} else {\n    category += \"-odd\";\n}\nmsg.payload = { value: value, category: category };\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 360,
+    "y": 140,
+    "wires": [
+      [
+        "s03"
+      ]
+    ]
+  },
+  {
+    "id": "s03",
+    "type": "switch",
+    "z": "tab03",
+    "name": "value >= 50 ?",
+    "property": "payload",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "gte",
+        "v": "50",
+        "vt": "num"
+      },
+      {
+        "t": "else"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 2,
+    "x": 590,
+    "y": 140,
+    "wires": [
+      [
+        "d03a"
+      ],
+      [
+        "d03b"
+      ]
+    ]
+  },
+  {
+    "id": "d03a",
+    "type": "debug",
+    "z": "tab03",
+    "name": "выход 1: ≥ 50",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 830,
+    "y": 90,
+    "wires": []
+  },
+  {
+    "id": "d03b",
+    "type": "debug",
+    "z": "tab03",
+    "name": "выход 2: < 50",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 830,
+    "y": 190,
+    "wires": []
+  }
+]

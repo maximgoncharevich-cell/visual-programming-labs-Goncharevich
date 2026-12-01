@@ -1,0 +1,96 @@
+[
+  {
+    "id": "tab04",
+    "type": "tab",
+    "label": "04 Change",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "i04",
+    "type": "inject",
+    "z": "tab04",
+    "name": "Старт",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 0.5,
+    "topic": "",
+    "payload": "старт",
+    "payloadType": "str",
+    "x": 150,
+    "y": 130,
+    "wires": [
+      [
+        "c04"
+      ]
+    ]
+  },
+  {
+    "id": "c04",
+    "type": "change",
+    "z": "tab04",
+    "name": "Set topic / timestamp / payload",
+    "rules": [
+      {
+        "t": "set",
+        "p": "topic",
+        "pt": "msg",
+        "to": "lab2/Гончаревич/change",
+        "tot": "str"
+      },
+      {
+        "t": "set",
+        "p": "timestamp",
+        "pt": "msg",
+        "to": "$now()",
+        "tot": "jsonata"
+      },
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "Изменено change-нодой",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 390,
+    "y": 130,
+    "wires": [
+      [
+        "d04"
+      ]
+    ]
+  },
+  {
+    "id": "d04",
+    "type": "debug",
+    "z": "tab04",
+    "name": "complete msg object",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 720,
+    "y": 130,
+    "wires": []
+  }
+]
