@@ -1,0 +1,96 @@
+[
+  {
+    "updatedAt": "2026-12-01T20:45:47.844Z",
+    "createdAt": "2026-12-01T20:45:47.844Z",
+    "id": "LN2YIGagWEw3Zbr0",
+    "name": "lab4-06 schedule (Гончаревич ПИ-24)",
+    "description": null,
+    "active": false,
+    "isArchived": false,
+    "nodes": [
+      {
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "field": "minutes",
+                "minutesInterval": 5
+              }
+            ]
+          }
+        },
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.2,
+        "position": [
+          -420,
+          0
+        ],
+        "id": "47089866-cd30-46e3-b42b-56418f1b92fa",
+        "name": "Schedule Trigger"
+      },
+      {
+        "parameters": {
+          "jsCode": "// Возвращаем текущее время: workflow запускается по расписанию\nconst now = new Date();\nreturn [{ json: {\n  student: 'Гончаревич',\n  group: 'ПИ-24',\n  iso: now.toISOString(),\n  local: now.toLocaleString('ru-RU'),\n  trigger: 'Schedule Trigger, каждые 5 минут',\n} }];\n"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          -220,
+          0
+        ],
+        "id": "1af7d519-589f-4b06-8d38-8b63041c0286",
+        "name": "Code"
+      }
+    ],
+    "connections": {
+      "Schedule Trigger": {
+        "main": [
+          [
+            {
+              "node": "Code",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "settings": {
+      "executionOrder": "v1"
+    },
+    "staticData": null,
+    "meta": null,
+    "nodeGroups": [],
+    "pinData": {},
+    "versionId": "b3eb980b-cf7e-4dcf-9942-75c1439a370c",
+    "activeVersionId": null,
+    "versionCounter": 1,
+    "triggerCount": 0,
+    "sourceWorkflowId": null,
+    "tags": [],
+    "shared": [
+      {
+        "updatedAt": "2026-12-01T20:45:47.849Z",
+        "createdAt": "2026-12-01T20:45:47.849Z",
+        "role": "workflow:owner",
+        "workflowId": "LN2YIGagWEw3Zbr0",
+        "projectId": "BZ9kRI19VsN0R3yJ",
+        "project": {
+          "updatedAt": "2026-12-01T20:43:52.016Z",
+          "createdAt": "2026-12-01T20:43:12.862Z",
+          "id": "BZ9kRI19VsN0R3yJ",
+          "name": "Максим Гончаревич <maximgoncharevich@gmail.com>",
+          "type": "personal",
+          "icon": null,
+          "description": null,
+          "customTelemetryTags": [],
+          "creatorId": "e5303fc1-b5b6-433e-9480-16e1dfb243df"
+        }
+      }
+    ],
+    "versionMetadata": {
+      "name": null,
+      "description": null
+    }
+  }
+]
