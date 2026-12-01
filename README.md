@@ -11,6 +11,7 @@
 | 1 | Моделирование процессов (Git, BPMN, UML, Mermaid) | [`lab1/`](lab1/) |
 | 2 | Node-RED — low-code потоки, API, MQTT, dashboard | [`lab2/`](lab2/) |
 | 3 | Bubble — no-code разработка web-приложения | [`lab3/`](lab3/) |
+| 4 | n8n — low-code автоматизация, Redis | [`lab4/`](lab4/) |
 
 ## Лабораторная работа №1. Моделирование процессов
 
@@ -79,4 +80,27 @@ lab3/
 ├── docs/
 │   └── report.md     # отчёт по лабораторной работе
 └── screenshots/      # скриншоты по шагам (01-prompt.png ... 10-workflow-delete.png)
+```
+
+## Лабораторная работа №4. n8n
+
+**Тема:** low-code автоматизация: установка n8n в Docker, базовые и продвинутые ноды, Redis.
+
+n8n 3.4.1 запущен в Docker Desktop (движок 29.10.1) с двумя volume: `/home/node/.n8n` (данные n8n) и `/data` (обмен JSON), порт `5678`. Собраны и выполнены 8 workflow: Manual Trigger → Set → Code, Code с базовым JavaScript, IF с двумя ветками, Set с `topic`/`timestamp`/`payload`, HTTP Request к публичному API, Schedule Trigger каждые 5 минут, а также Redis Set/Get и Delete/проверка отсутствия.
+
+Во всех workflow используются фамилия **Гончаревич** и группа **ПИ-24**; ключ Redis — `goncharevich`.
+
+**Версии:** n8n 3.4.1, Docker Engine 29.10.1, Redis 7.4.12.
+
+Материалы: [отчёт](lab4/docs/report.md) · [Redis](lab4/docs/redis.md) · [workflow](lab4/flows/) · [скриншоты](lab4/screenshots/).
+
+### Структура lab4
+
+```text
+lab4/
+├── docs/
+│   ├── report.md     # отчёт по лабораторной работе
+│   └── redis.md      # Redis: запуск, credential, workflow, скриншоты
+├── flows/            # экспорт n8n: flow-NN-<имя>.json
+└── screenshots/      # скриншоты выполнения (01-version.png ... 18-redis-absent.png)
 ```
