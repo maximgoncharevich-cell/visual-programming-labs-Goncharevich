@@ -103,7 +103,7 @@
     "name": "Приём сообщений",
     "bot": "tg-bot",
     "saveDataDir": "",
-    "filterCommands": false,
+    "filterCommands": true,
     "hasinput": false,
     "handleallupdates": false,
     "handleprocessupdates": false,
