@@ -16,4 +16,9 @@ desktop.ini
 node_modules/
 __pycache__/
 
+# n8n runtime data (Docker volumes): database, encryption key, credentials
+lab4/.n8n/
+lab4/n8n-data/
+lab4/data/
+
 # Keep diagrams! *.png, *.bpmn and *.drawio are intentionally tracked.
