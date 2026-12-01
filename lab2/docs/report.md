@@ -220,7 +220,7 @@ Inject запускает GET-запрос к публичному API `https://
 
 Файл: [`flow-10-telegram.json`](../flows/flow-10-telegram.json).
 
-После создания бота через BotFather токен был вставлен в поле **Token** узла `telegram bot` и поток задеплоен. Бот запустился в режиме polling, команды `/start`, `/help` и эхо-ответ на произвольный текст проверены в чате.
+После создания бота через BotFather токен был вставлен в поле **Token** узла `telegram bot` и поток задеплоен. Бот запустился в режиме polling, команды `/start`, `/help` и эхо-ответ на произвольный текст проверены в чате. У `telegram receiver` включён фильтр команд, поэтому команды обрабатываются только command-нодами и не дублируются эхо-ответом.
 
 Скриншот чата:
 
@@ -339,6 +339,9 @@ node-red --userDir "$env:TEMP\opencode\nodered-lab2" -p 1880
 ## 8. История коммитов
 
 ```text
+011d034 lab2: verify Telegram bot and add chat screenshot
+dd058b9 lab2: remove achievement claim per student choice
+7cd5a54 lab2: fill commit history in report
 6f9bebf lab2: add report, achievements and README section
 5fb9170 lab2: document GET endpoints, parameters and error cases
 830b3c2 lab2: add screenshots for all flows, dashboard and API errors
@@ -346,6 +349,8 @@ node-red --userDir "$env:TEMP\opencode\nodered-lab2" -p 1880
 7125fcb lab2: add template, HTTP request, MQTT and GET endpoints flows
 eb14059 lab2: add basic Node-RED flows (inject, function, switch, change)
 ```
+
+Полный список: `git log --oneline -- lab2`.
 
 ## 9. Выводы
 
