@@ -62,24 +62,27 @@ lab2/
 
 **Тема приложения:** «Список задач» (to-do) — планирование дел с приоритетами и сроками.
 
-Приложение собрано на no-code платформе [Bubble](https://bubble.io):
+Приложение собрано с нуля на no-code платформе [Bubble](https://bubble.io) в новом приложении `maximgoncharevich`:
 
-- структура приложения (header + body + footer, формы, список задач) сгенерирована встроенным AI-ассистентом Bubble по промпту;
-- UI доработан вручную: заменён заголовок hero-блока, создана Global variable `primary-color` и стиль `Button Primary`, фон кнопки привязан к переменной;
-- данные: тип `Task` — поля `Название` (text), `Описание` (text), `Priority` (number), `Done` (yes/no), `Срок выполнения` (date), `Приоритет` (option set), `Статус` (option set), `Владелец` (User);
-- логика: CRUD через Workflows — создание, чтение, изменение и удаление задачи, каждая операция отдельным workflow.
+- структура приложения (header + body + footer, формы, список задач) сгенерирована встроенным AI-агентом Bubble по промпту;
+- UI доработан вручную: заголовок «Список задач — Максим», Global variable `primary-color`, стиль `Button Primary`, готовый компонент `Group Statistics` из панели COMPONENTS;
+- данные: тип `Task` — поля `title` (text), `description` (text), `done` (yes/no), `priority` (text), `due_date` (date) плюс встроенные `Created By` (User), `Created Date` (date) и `Slug` (text); 6 записей в App data и ещё одна, созданная при проверке CRUD;
+- логика: CRUD через Workflows — создание, чтение, изменение (выполнение и название) и удаление задачи, каждая операция отдельным workflow;
+- дополнительная ачивка (вариант 1): API Connector + внешний REST API JSONPlaceholder — вызовы GET / POST / PUT / DELETE и страница `api` с демонстрацией.
 
-**Dev-версия:** <https://dailydo-68815.bubbleapps.io/version-test>
+**Dev-версия:** <https://maximgoncharevich.bubbleapps.io/version-test>  
+**Страница API-демо:** <https://maximgoncharevich.bubbleapps.io/version-test/api>
 
-Материалы: [отчёт](lab3/docs/report.md) · [скриншоты](lab3/screenshots/)
+Материалы: [отчёт](lab3/docs/report.md) · [API](lab3/docs/api.md) · [скриншоты](lab3/screenshots/)
 
 ### Структура lab3
 
 ```text
 lab3/
 ├── docs/
+│   ├── api.md        # описание API Connector и эндпоинтов JSONPlaceholder
 │   └── report.md     # отчёт по лабораторной работе
-└── screenshots/      # скриншоты по шагам (01-prompt.png ... 10-workflow-delete.png)
+└── screenshots/      # скриншоты по шагам (01-prompt.png ... 13-preview-update-delete.png)
 ```
 
 ## Лабораторная работа №4. n8n
