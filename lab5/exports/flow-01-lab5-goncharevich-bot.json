@@ -1,0 +1,696 @@
+{
+  "version": "6.1",
+  "id": "rwhav565abf8bna47s72wnrd",
+  "name": "lab5-goncharevich-bot",
+  "events": [
+    {
+      "id": "ev-start",
+      "outgoingEdgeId": "e-start",
+      "graphCoordinates": {
+        "x": 0,
+        "y": 0
+      },
+      "type": "start"
+    }
+  ],
+  "groups": [
+    {
+      "id": "g-welcome",
+      "title": "1. Приветствие",
+      "graphCoordinates": {
+        "x": 0,
+        "y": 0
+      },
+      "blocks": [
+        {
+          "id": "b-w1",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "rt-b-w1",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Привет! Я бот-помощник приложения «Список задач» 👋"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "b-w2",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "rt-b-w2",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Меня зовут Максим Гончаревич, группа ПИ-24. Отвечу на вопросы о приложении."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "b-w3",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "rt-b-w3",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Как вас зовут? Напишите имя — и я поздороваюсь лично."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "b-w-name",
+          "outgoingEdgeId": "e-b-w-name",
+          "type": "text input",
+          "options": {
+            "labels": {
+              "placeholder": "Введите имя"
+            },
+            "variableId": "varUserName"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g-cond",
+      "title": "2. Переменная и условие",
+      "graphCoordinates": {
+        "x": 400,
+        "y": 0
+      },
+      "blocks": [
+        {
+          "id": "b-c1",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "rt-b-c1",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Проверяю имя и выбираю приветствие..."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "b-cond",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "ci-true",
+              "outgoingEdgeId": "e-ci-true",
+              "content": {
+                "logicalOperator": "AND",
+                "comparisons": [
+                  {
+                    "id": "cmp-name",
+                    "variableId": "varUserName",
+                    "comparisonOperator": "Equal to",
+                    "value": "Максим"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ci-false",
+              "outgoingEdgeId": "e-ci-false",
+              "content": {
+                "logicalOperator": "AND",
+                "comparisons": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g-personal",
+      "title": "3. Персональное приветствие",
+      "graphCoordinates": {
+        "x": 800,
+        "y": -200
+      },
+      "blocks": [
+        {
+          "id": "b-p1",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "rt-b-p1",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Рад видеть, Максим! 👋 Выберите, что хотите узнать."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "b-p2",
+          "type": "Jump",
+          "options": {
+            "groupId": "g-menu"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g-generic",
+      "title": "4. Обычное приветствие",
+      "graphCoordinates": {
+        "x": 800,
+        "y": 200
+      },
+      "blocks": [
+        {
+          "id": "b-g1",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "rt-b-g1",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Здравствуйте! 👋 Я бот-помощник приложения «Список задач». Выберите, что хотите узнать."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "b-g2",
+          "type": "Jump",
+          "options": {
+            "groupId": "g-menu"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g-menu",
+      "title": "5. Меню",
+      "graphCoordinates": {
+        "x": 400,
+        "y": 600
+      },
+      "blocks": [
+        {
+          "id": "b-m1",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "rt-b-m1",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Выберите вопрос — отвечу за пару секунд 🙂"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "b-menu",
+          "type": "choice input",
+          "items": [
+            {
+              "id": "i-faq",
+              "outgoingEdgeId": "e-i-faq",
+              "content": "Что умеет приложение?"
+            },
+            {
+              "id": "i-price",
+              "outgoingEdgeId": "e-i-price",
+              "content": "Сколько стоит?"
+            },
+            {
+              "id": "i-lead",
+              "outgoingEdgeId": "e-i-lead",
+              "content": "Оставить заявку"
+            },
+            {
+              "id": "i-question",
+              "outgoingEdgeId": "e-i-question",
+              "content": "Задать свой вопрос"
+            },
+            {
+              "id": "i-webhook",
+              "outgoingEdgeId": "e-i-webhook",
+              "content": "Проверить webhook"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g-faq",
+      "title": "6. FAQ",
+      "graphCoordinates": {
+        "x": 900,
+        "y": 350
+      },
+      "blocks": [
+        {
+          "id": "b-f1",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "rt-b-f1",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "«Список задач» — приложение на Bubble: добавляйте задачи, отмечайте выполненные и ставьте приоритет."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "b-f2",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "rt-b-f2",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Данные хранятся в Bubble, доступ — только у владельца аккаунта."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "b-f3",
+          "type": "Jump",
+          "options": {
+            "groupId": "g-menu"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g-price",
+      "title": "7. Стоимость",
+      "graphCoordinates": {
+        "x": 900,
+        "y": 650
+      },
+      "blocks": [
+        {
+          "id": "b-pr1",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "rt-b-pr1",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Да, приложение бесплатное."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "b-pr2",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "rt-b-pr2",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Работает на бесплатном плане Bubble: до 50 000 просмотров страниц в месяц."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "b-pr3",
+          "type": "Jump",
+          "options": {
+            "groupId": "g-menu"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g-lead",
+      "title": "8. Заявка",
+      "graphCoordinates": {
+        "x": 900,
+        "y": 950
+      },
+      "blocks": [
+        {
+          "id": "b-l1",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "rt-b-l1",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Оставьте контакт — администратор свяжется с вами."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "b-lead-contact",
+          "outgoingEdgeId": "e-b-lead-contact",
+          "type": "text input",
+          "options": {
+            "labels": {
+              "placeholder": "Телефон или Telegram"
+            },
+            "variableId": "varContact"
+          }
+        },
+        {
+          "id": "b-l3",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "rt-b-l3",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Спасибо! Заявка сохранена, я передал её администратору."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "b-l4",
+          "type": "Jump",
+          "options": {
+            "groupId": "g-bye"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g-question",
+      "title": "9. Свой вопрос",
+      "graphCoordinates": {
+        "x": 900,
+        "y": 1250
+      },
+      "blocks": [
+        {
+          "id": "b-q1",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "rt-b-q1",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Напишите вопрос — постараюсь помочь 🙂"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "b-q-input",
+          "outgoingEdgeId": "e-b-q-input",
+          "type": "text input",
+          "options": {
+            "labels": {
+              "placeholder": "Введите вопрос..."
+            },
+            "isLong": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "g-webhook",
+      "title": "10. Webhook",
+      "graphCoordinates": {
+        "x": 1300,
+        "y": 950
+      },
+      "blocks": [
+        {
+          "id": "b-wh1",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "rt-b-wh1",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Этот блок вызывает webhook для интеграции с внешним сервисом."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "b-webhook",
+          "outgoingEdgeId": "e-b-webhook",
+          "type": "webhook",
+          "options": {
+            "responseVariableMapping": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "g-bye",
+      "title": "11. Завершение",
+      "graphCoordinates": {
+        "x": 1300,
+        "y": 1250
+      },
+      "blocks": [
+        {
+          "id": "b-bye1",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "rt-b-bye1",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Спасибо! Я передал вопрос администратору. Если нужно — вернитесь в меню."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "b-bye2",
+          "type": "Jump",
+          "options": {
+            "groupId": "g-menu"
+          }
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-b-w-name",
+      "from": {
+        "blockId": "b-w-name"
+      },
+      "to": {
+        "groupId": "g-cond"
+      }
+    },
+    {
+      "id": "e-ci-true",
+      "from": {
+        "blockId": "b-cond",
+        "itemId": "ci-true"
+      },
+      "to": {
+        "groupId": "g-personal"
+      }
+    },
+    {
+      "id": "e-ci-false",
+      "from": {
+        "blockId": "b-cond",
+        "itemId": "ci-false"
+      },
+      "to": {
+        "groupId": "g-generic"
+      }
+    },
+    {
+      "id": "e-i-faq",
+      "from": {
+        "blockId": "b-menu",
+        "itemId": "i-faq"
+      },
+      "to": {
+        "groupId": "g-faq"
+      }
+    },
+    {
+      "id": "e-i-price",
+      "from": {
+        "blockId": "b-menu",
+        "itemId": "i-price"
+      },
+      "to": {
+        "groupId": "g-price"
+      }
+    },
+    {
+      "id": "e-i-lead",
+      "from": {
+        "blockId": "b-menu",
+        "itemId": "i-lead"
+      },
+      "to": {
+        "groupId": "g-lead"
+      }
+    },
+    {
+      "id": "e-i-question",
+      "from": {
+        "blockId": "b-menu",
+        "itemId": "i-question"
+      },
+      "to": {
+        "groupId": "g-question"
+      }
+    },
+    {
+      "id": "e-i-webhook",
+      "from": {
+        "blockId": "b-menu",
+        "itemId": "i-webhook"
+      },
+      "to": {
+        "groupId": "g-webhook"
+      }
+    },
+    {
+      "id": "e-b-lead-contact",
+      "from": {
+        "blockId": "b-lead-contact"
+      },
+      "to": {
+        "groupId": "g-bye"
+      }
+    },
+    {
+      "id": "e-b-q-input",
+      "from": {
+        "blockId": "b-q-input"
+      },
+      "to": {
+        "groupId": "g-bye"
+      }
+    },
+    {
+      "id": "e-b-webhook",
+      "from": {
+        "blockId": "b-webhook"
+      },
+      "to": {
+        "groupId": "g-bye"
+      }
+    },
+    {
+      "id": "e-start",
+      "from": {
+        "eventId": "ev-start"
+      },
+      "to": {
+        "groupId": "g-welcome"
+      }
+    }
+  ],
+  "variables": [
+    {
+      "id": "varUserName",
+      "name": "userName",
+      "isSessionVariable": false
+    },
+    {
+      "id": "varContact",
+      "name": "contact",
+      "isSessionVariable": false
+    }
+  ],
+  "theme": {},
+  "selectedThemeTemplateId": null,
+  "settings": {
+    "general": {
+      "isBrandingEnabled": true
+    },
+    "metadata": {
+      "title": "Чат-бот «Список задач» — Гончаревич ПИ-24",
+      "description": "Демонстрационный чат-бот: приветствие, переменная, условие, FAQ, заявка и webhook."
+    }
+  },
+  "createdAt": "2026-12-08T06:01:49.587Z",
+  "updatedAt": "2026-12-08T19:16:13.607Z",
+  "icon": "💬",
+  "folderId": null,
+  "publicId": "lab5-goncharevich-bot-s72wnrd",
+  "customDomain": null,
+  "workspaceId": "cmxeahic2000308l84bmi2yuu",
+  "resultsTablePreferences": null,
+  "isArchived": false,
+  "isClosed": false,
+  "whatsAppCredentialsId": null,
+  "riskLevel": null,
+  "spaceId": null
+}
