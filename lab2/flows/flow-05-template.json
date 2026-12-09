@@ -1,0 +1,74 @@
+[
+  {
+    "id": "tab05",
+    "type": "tab",
+    "label": "05 Template",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "i05",
+    "type": "inject",
+    "z": "tab05",
+    "name": "Объект с 4 полями",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 0.5,
+    "topic": "lab2/Гончаревич/template",
+    "payload": "{\"name\": \"Максим\", \"surname\": \"Гончаревич\", \"group\": \"ПИ-24\", \"lab\": 2}",
+    "payloadType": "json",
+    "x": 160,
+    "y": 130,
+    "wires": [
+      [
+        "t05"
+      ]
+    ]
+  },
+  {
+    "id": "t05",
+    "type": "template",
+    "z": "tab05",
+    "name": "Mustache → JSON",
+    "field": "payload",
+    "fieldType": "msg",
+    "format": "handlebars",
+    "syntax": "mustache",
+    "template": "{\n  \"student\": \"{{payload.surname}} {{payload.name}}\",\n  \"group\": \"{{payload.group}}\",\n  \"lab\": {{payload.lab}},\n  \"topic\": \"{{topic}}\"\n}",
+    "output": "json",
+    "x": 430,
+    "y": 130,
+    "wires": [
+      [
+        "d05"
+      ]
+    ]
+  },
+  {
+    "id": "d05",
+    "type": "debug",
+    "z": "tab05",
+    "name": "complete msg object",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 720,
+    "y": 130,
+    "wires": []
+  }
+]

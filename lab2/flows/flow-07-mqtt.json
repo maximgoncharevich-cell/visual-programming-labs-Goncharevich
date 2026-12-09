@@ -1,0 +1,139 @@
+[
+  {
+    "id": "tab07",
+    "type": "tab",
+    "label": "07 MQTT",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "i07",
+    "type": "inject",
+    "z": "tab07",
+    "name": "Каждые 5 секунд",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "5",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 0.5,
+    "topic": "",
+    "payload": "",
+    "payloadType": "str",
+    "x": 150,
+    "y": 100,
+    "wires": [
+      [
+        "f07"
+      ]
+    ]
+  },
+  {
+    "id": "f07",
+    "type": "function",
+    "z": "tab07",
+    "name": "Случайная температура",
+    "func": "const value = (18 + Math.random() * 10).toFixed(1);\nmsg.payload = value;\nmsg.topic = \"student/Гончаревич/lab2/temperature\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 390,
+    "y": 100,
+    "wires": [
+      [
+        "m07out"
+      ]
+    ]
+  },
+  {
+    "id": "m07out",
+    "type": "mqtt out",
+    "z": "tab07",
+    "name": "Публикация",
+    "topic": "",
+    "qos": "",
+    "retain": "",
+    "broker": "mqtt-hivemq",
+    "x": 650,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "m07in",
+    "type": "mqtt in",
+    "z": "tab07",
+    "name": "Подписка",
+    "topic": "student/Гончаревич/lab2/temperature",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "mqtt-hivemq",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 200,
+    "y": 240,
+    "wires": [
+      [
+        "d07"
+      ]
+    ]
+  },
+  {
+    "id": "d07",
+    "type": "debug",
+    "z": "tab07",
+    "name": "Принято из MQTT",
+    "active": true,
+    "tosidebar": true,
+    "console": true,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 470,
+    "y": 240,
+    "wires": []
+  },
+  {
+    "id": "mqtt-hivemq",
+    "type": "mqtt-broker",
+    "name": "HiveMQ public",
+    "broker": "broker.hivemq.com",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthRetain": "false",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closeRetain": "false",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willRetain": "false",
+    "willPayload": "",
+    "willMsg": {},
+    "sessionExpiry": ""
+  }
+]

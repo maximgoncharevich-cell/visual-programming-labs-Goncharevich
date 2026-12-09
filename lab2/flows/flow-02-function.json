@@ -1,0 +1,75 @@
+[
+  {
+    "id": "tab02",
+    "type": "tab",
+    "label": "02 Function",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "i02",
+    "type": "inject",
+    "z": "tab02",
+    "name": "Число 42",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 0.5,
+    "topic": "lab2/Гончаревич/function",
+    "payload": "42",
+    "payloadType": "num",
+    "x": 160,
+    "y": 120,
+    "wires": [
+      [
+        "f02"
+      ]
+    ]
+  },
+  {
+    "id": "f02",
+    "type": "function",
+    "z": "tab02",
+    "name": "JS: массив, объект, цикл",
+    "func": "// Гончаревич Максим, lab2\nconst base = Number(msg.payload) || 0;\nlet result = { input: base, squares: [], category: \"\" };\nfor (let i = 1; i <= 5; i++) {\n    result.squares.push(i * i);\n}\nif (base % 2 === 0) {\n    result.category = \"чётное\";\n} else {\n    result.category = \"нечётное\";\n}\nmsg.payload = result;\nmsg.topic = \"lab2/Гончаревич/function\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 380,
+    "y": 120,
+    "wires": [
+      [
+        "d02"
+      ]
+    ]
+  },
+  {
+    "id": "d02",
+    "type": "debug",
+    "z": "tab02",
+    "name": "complete msg object",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 680,
+    "y": 120,
+    "wires": []
+  }
+]

@@ -1,0 +1,153 @@
+[
+  {
+    "id": "tab08",
+    "type": "tab",
+    "label": "08 GET endpoints",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "hi08a",
+    "type": "http in",
+    "z": "tab08",
+    "name": "GET /api/text",
+    "url": "/api/text",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 150,
+    "y": 100,
+    "wires": [
+      [
+        "f08a"
+      ]
+    ]
+  },
+  {
+    "id": "f08a",
+    "type": "function",
+    "z": "tab08",
+    "name": "Текст",
+    "func": "msg.headers = { \"Content-Type\": \"text/plain; charset=utf-8\" };\nmsg.payload = \"Node-RED lab2: Гончаревич Максим\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 370,
+    "y": 100,
+    "wires": [
+      [
+        "hr08a"
+      ]
+    ]
+  },
+  {
+    "id": "hr08a",
+    "type": "http response",
+    "z": "tab08",
+    "name": "response text",
+    "statusCode": "",
+    "headers": {},
+    "x": 610,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "hi08b",
+    "type": "http in",
+    "z": "tab08",
+    "name": "GET /api/info",
+    "url": "/api/info",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 150,
+    "y": 220,
+    "wires": [
+      [
+        "f08b"
+      ]
+    ]
+  },
+  {
+    "id": "f08b",
+    "type": "function",
+    "z": "tab08",
+    "name": "JSON info",
+    "func": "msg.headers = { \"Content-Type\": \"application/json; charset=utf-8\" };\nmsg.payload = {\n    student: \"Гончаревич Максим\",\n    group: \"ПИ-24\",\n    lab: 2,\n    timestamp: new Date().toISOString()\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 370,
+    "y": 220,
+    "wires": [
+      [
+        "hr08b"
+      ]
+    ]
+  },
+  {
+    "id": "hr08b",
+    "type": "http response",
+    "z": "tab08",
+    "name": "response json",
+    "statusCode": "",
+    "headers": {},
+    "x": 610,
+    "y": 220,
+    "wires": []
+  },
+  {
+    "id": "hi08c",
+    "type": "http in",
+    "z": "tab08",
+    "name": "GET /api/items/:category",
+    "url": "/api/items/:category",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 150,
+    "y": 360,
+    "wires": [
+      [
+        "f08c"
+      ]
+    ]
+  },
+  {
+    "id": "f08c",
+    "type": "function",
+    "z": "tab08",
+    "name": "Валидация и ответ",
+    "func": "const allowed = {\n    books: [\"BPMN\", \"UML\", \"Node-RED\"],\n    food: [\"пицца\", \"суши\", \"паста\"],\n    tools: [\"Docker\", \"Git\", \"VS Code\"]\n};\nconst category = String(msg.req.params.category || \"\").toLowerCase();\nconst limit = parseInt(msg.req.query.limit || \"5\", 10);\nmsg.headers = { \"Content-Type\": \"application/json; charset=utf-8\" };\nif (!allowed[category]) {\n    msg.statusCode = 404;\n    msg.payload = { error: \"category not found\", allowed: Object.keys(allowed) };\n    return msg;\n}\nif (isNaN(limit) || limit < 1 || limit > 3) {\n    msg.statusCode = 400;\n    msg.payload = { error: \"limit must be an integer from 1 to 3\", got: msg.req.query.limit };\n    return msg;\n}\nmsg.statusCode = 200;\nmsg.payload = { category: category, limit: limit, items: allowed[category].slice(0, limit) };\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 400,
+    "y": 360,
+    "wires": [
+      [
+        "hr08c"
+      ]
+    ]
+  },
+  {
+    "id": "hr08c",
+    "type": "http response",
+    "z": "tab08",
+    "name": "response items",
+    "statusCode": "",
+    "headers": {},
+    "x": 680,
+    "y": 360,
+    "wires": []
+  }
+]
