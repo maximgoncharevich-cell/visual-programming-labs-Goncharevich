@@ -1,0 +1,69 @@
+{
+  "name": "lab4-02 code (Гончаревич ПИ-24)",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -420,
+        0
+      ],
+      "id": "e40a06bc-b8d9-4f59-a069-158991a1e806",
+      "name": "Manual Trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Базовые элементы JS: let/const, массив, цикл for, объект, if/else\nconst student = { surname: 'Гончаревич', group: 'ПИ-24', lab: 4 };\nlet nodes = ['manual', 'code', 'if', 'set', 'http', 'schedule'];\n\nconst steps = [];\nfor (let i = 0; i < nodes.length; i++) {\n  steps.push({ n: i + 1, node: nodes[i] });\n}\n\nlet summary = '';\nif (steps.length === 6) {\n  summary = 'все базовые ноды покрыты';\n} else {\n  summary = 'набор нод неполный';\n}\n\nreturn [{ json: { payload: `Гончаревич / ПИ-24: ${summary}`, student, steps, total: steps.length } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -220,
+        0
+      ],
+      "id": "9e149093-d113-493f-a76f-6ffdb3e9a251",
+      "name": "Code"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        0
+      ],
+      "id": "29deb854-8817-4dc2-b182-ebe2d29b20a3",
+      "name": "NoOp"
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "NoOp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

@@ -1,0 +1,112 @@
+[
+  {
+    "updatedAt": "2026-12-01T20:45:44.841Z",
+    "createdAt": "2026-12-01T20:45:44.841Z",
+    "id": "YYPJGE2F9r4XgWzl",
+    "name": "lab4-05 http (Гончаревич ПИ-24)",
+    "description": null,
+    "active": false,
+    "isArchived": false,
+    "nodes": [
+      {
+        "parameters": {},
+        "type": "n8n-nodes-base.manualTrigger",
+        "typeVersion": 1,
+        "position": [
+          -420,
+          0
+        ],
+        "id": "9ac4f2a6-c470-40c8-9a8f-a89cdd85bbf9",
+        "name": "Manual Trigger"
+      },
+      {
+        "parameters": {
+          "url": "https://catfact.ninja/fact",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          -220,
+          0
+        ],
+        "id": "a55c3fee-369d-41bc-9789-26298901895f",
+        "name": "HTTP Request"
+      },
+      {
+        "parameters": {
+          "jsCode": "// Форматируем ответ публичного API\nreturn $input.all().map((item) => ({\n  json: {\n    student: 'Гончаревич',\n    group: 'ПИ-24',\n    fact: item.json.fact,\n    factLength: item.json.length,\n    source: 'https://catfact.ninja/fact',\n  },\n}));\n"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          -20,
+          0
+        ],
+        "id": "97af7c0b-9646-4b6c-bab6-d9ebcbe75b3a",
+        "name": "Code"
+      }
+    ],
+    "connections": {
+      "Manual Trigger": {
+        "main": [
+          [
+            {
+              "node": "HTTP Request",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "HTTP Request": {
+        "main": [
+          [
+            {
+              "node": "Code",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "settings": {
+      "executionOrder": "v1"
+    },
+    "staticData": null,
+    "meta": null,
+    "nodeGroups": [],
+    "pinData": {},
+    "versionId": "c5228d64-3cbe-4f23-b380-aaf77fdfda3c",
+    "activeVersionId": null,
+    "versionCounter": 1,
+    "triggerCount": 0,
+    "sourceWorkflowId": null,
+    "tags": [],
+    "shared": [
+      {
+        "updatedAt": "2026-12-01T20:45:44.845Z",
+        "createdAt": "2026-12-01T20:45:44.845Z",
+        "role": "workflow:owner",
+        "workflowId": "YYPJGE2F9r4XgWzl",
+        "projectId": "BZ9kRI19VsN0R3yJ",
+        "project": {
+          "updatedAt": "2026-12-01T20:43:52.016Z",
+          "createdAt": "2026-12-01T20:43:12.862Z",
+          "id": "BZ9kRI19VsN0R3yJ",
+          "name": "Максим Гончаревич <maximgoncharevich@gmail.com>",
+          "type": "personal",
+          "icon": null,
+          "description": null,
+          "customTelemetryTags": [],
+          "creatorId": "e5303fc1-b5b6-433e-9480-16e1dfb243df"
+        }
+      }
+    ],
+    "versionMetadata": {
+      "name": null,
+      "description": null
+    }
+  }
+]

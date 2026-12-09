@@ -1,0 +1,72 @@
+{
+  "name": "lab4-05 http (Гончаревич ПИ-24)",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -420,
+        0
+      ],
+      "id": "9ac4f2a6-c470-40c8-9a8f-a89cdd85bbf9",
+      "name": "Manual Trigger"
+    },
+    {
+      "parameters": {
+        "url": "https://catfact.ninja/fact",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -220,
+        0
+      ],
+      "id": "a55c3fee-369d-41bc-9789-26298901895f",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Форматируем ответ публичного API\nreturn $input.all().map((item) => ({\n  json: {\n    student: 'Гончаревич',\n    group: 'ПИ-24',\n    fact: item.json.fact,\n    factLength: item.json.length,\n    source: 'https://catfact.ninja/fact',\n  },\n}));\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -20,
+        0
+      ],
+      "id": "97af7c0b-9646-4b6c-bab6-d9ebcbe75b3a",
+      "name": "Code"
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

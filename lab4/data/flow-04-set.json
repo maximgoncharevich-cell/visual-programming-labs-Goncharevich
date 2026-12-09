@@ -1,0 +1,96 @@
+{
+  "name": "lab4-04 set (Гончаревич ПИ-24)",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -420,
+        0
+      ],
+      "id": "46c20bfb-4a60-4cbe-8f31-2824ae79575f",
+      "name": "Manual Trigger"
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "199997ce-0606-45bb-80bf-e4d95cdb6ebc",
+              "name": "topic",
+              "value": "lab4/goncharevich/set",
+              "type": "string"
+            },
+            {
+              "id": "0e3c9924-a1fb-4703-b0bc-8e8f51c24293",
+              "name": "timestamp",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "d3b71a85-f526-4cf7-8e1e-f07573df7e03",
+              "name": "payload",
+              "value": "Гончаревич Максим, ПИ-24, flow-04-set",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -220,
+        0
+      ],
+      "id": "9d81317b-356d-4a16-b4f2-f5fc58b8f3cb",
+      "name": "Set fields"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Показываем полный объект сообщения, полученный из Set\nreturn items.map((item) => ({\n  json: {\n    completeMessage: item.json,\n    fields: Object.keys(item.json),\n    processedAt: new Date().toISOString(),\n  },\n}));\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -20,
+        0
+      ],
+      "id": "d8c451f5-8373-4c68-8c09-1379a52310e3",
+      "name": "Code"
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set fields": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

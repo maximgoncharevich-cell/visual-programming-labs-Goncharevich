@@ -1,0 +1,56 @@
+{
+  "name": "lab4-06 schedule (Гончаревич ПИ-24)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 5
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -420,
+        0
+      ],
+      "id": "47089866-cd30-46e3-b42b-56418f1b92fa",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Возвращаем текущее время: workflow запускается по расписанию\nconst now = new Date();\nreturn [{ json: {\n  student: 'Гончаревич',\n  group: 'ПИ-24',\n  iso: now.toISOString(),\n  local: now.toLocaleString('ru-RU'),\n  trigger: 'Schedule Trigger, каждые 5 минут',\n} }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -220,
+        0
+      ],
+      "id": "1af7d519-589f-4b06-8d38-8b63041c0286",
+      "name": "Code"
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
